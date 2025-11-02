@@ -34,7 +34,7 @@ export default function WelcomeScreen({ onStart }: WelcomeScreenProps) {
           </Button>
           
           <p className="text-sm text-muted-foreground">
-            10,000+ 명이 테스트 완료
+            10,000+명이 테스트한 질문지
           </p>
         </div>
 
