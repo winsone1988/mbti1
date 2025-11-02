@@ -26,7 +26,7 @@ export default function WelcomeScreen({ onStart }: WelcomeScreenProps) {
         <div className="flex flex-col items-center gap-4 sm:gap-6 px-4">
           <Button 
             size="lg" 
-            className="w-full sm:w-auto px-6 sm:px-8 py-6 text-base sm:text-lg rounded-full"
+            className="w-full sm:w-auto px-6 sm:px-8 py-6 sm:text-lg rounded-full text-[20px]"
             onClick={onStart}
             data-testid="button-start-test"
           >
