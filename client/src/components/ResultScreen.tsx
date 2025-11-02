@@ -216,28 +216,29 @@ export default function ResultScreen({ mbtiType, onRestart, onShare }: ResultScr
   const data = mbtiData[mbtiType] || mbtiData.ENFP;
 
   return (
-    <div className="min-h-screen w-full bg-gradient-to-br from-primary/10 via-background to-accent/10 p-4 py-12">
-      <div className="max-w-4xl mx-auto space-y-8">
-        <div className="text-center space-y-6">
-          <div className="inline-flex items-center justify-center w-32 h-32 rounded-full bg-primary text-primary-foreground text-4xl font-bold">
+    <div className="min-h-screen w-full bg-gradient-to-br from-primary/10 via-background to-accent/10 p-4 sm:p-6 lg:p-8 py-8 sm:py-12">
+      <div className="max-w-4xl mx-auto space-y-6 sm:space-y-8">
+        <div className="text-center space-y-4 sm:space-y-6 px-4">
+          <div className="inline-flex items-center justify-center w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-primary text-primary-foreground text-3xl sm:text-4xl font-bold">
             {mbtiType}
           </div>
           <div>
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3 sm:mb-4 break-keep">
               당신은 {mbtiType} 입니다!
             </h1>
-            <p className="text-xl md:text-2xl text-muted-foreground">
+            <p className="text-lg sm:text-xl md:text-2xl text-muted-foreground break-keep">
               {data.title}
             </p>
           </div>
-          <p className="text-lg max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg max-w-2xl mx-auto break-keep leading-relaxed">
             {data.description}
           </p>
-          <div className="flex gap-4 justify-center flex-wrap">
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Button
               variant="outline"
               onClick={onShare}
               data-testid="button-share"
+              className="w-full sm:w-auto"
             >
               <Share2 className="w-4 h-4 mr-2" />
               결과 공유하기
@@ -245,6 +246,7 @@ export default function ResultScreen({ mbtiType, onRestart, onShare }: ResultScr
             <Button
               onClick={onRestart}
               data-testid="button-restart"
+              className="w-full sm:w-auto"
             >
               <RotateCcw className="w-4 h-4 mr-2" />
               다시 테스트하기
@@ -252,29 +254,29 @@ export default function ResultScreen({ mbtiType, onRestart, onShare }: ResultScr
           </div>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6">
-          <Card className="p-6">
-            <div className="flex items-center gap-2 mb-4">
-              <Heart className="w-5 h-5 text-primary" />
-              <h3 className="text-xl font-semibold">강점</h3>
+        <div className="grid gap-4 sm:gap-6 md:grid-cols-2">
+          <Card className="p-5 sm:p-6">
+            <div className="flex items-center gap-2 mb-3 sm:mb-4">
+              <Heart className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
+              <h3 className="text-lg sm:text-xl font-semibold">강점</h3>
             </div>
             <div className="flex flex-wrap gap-2">
               {data.strengths.map((strength) => (
-                <Badge key={strength} variant="secondary" className="text-sm">
+                <Badge key={strength} variant="secondary" className="text-xs sm:text-sm">
                   {strength}
                 </Badge>
               ))}
             </div>
           </Card>
 
-          <Card className="p-6">
-            <div className="flex items-center gap-2 mb-4">
-              <Lightbulb className="w-5 h-5 text-primary" />
-              <h3 className="text-xl font-semibold">약점</h3>
+          <Card className="p-5 sm:p-6">
+            <div className="flex items-center gap-2 mb-3 sm:mb-4">
+              <Lightbulb className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
+              <h3 className="text-lg sm:text-xl font-semibold">약점</h3>
             </div>
             <div className="flex flex-wrap gap-2">
               {data.weaknesses.map((weakness) => (
-                <Badge key={weakness} variant="outline" className="text-sm">
+                <Badge key={weakness} variant="outline" className="text-xs sm:text-sm">
                   {weakness}
                 </Badge>
               ))}
@@ -282,34 +284,34 @@ export default function ResultScreen({ mbtiType, onRestart, onShare }: ResultScr
           </Card>
         </div>
 
-        <Card className="p-6">
-          <div className="flex items-center gap-2 mb-4">
-            <Briefcase className="w-5 h-5 text-primary" />
-            <h3 className="text-xl font-semibold">적합한 직업</h3>
+        <Card className="p-5 sm:p-6">
+          <div className="flex items-center gap-2 mb-3 sm:mb-4">
+            <Briefcase className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
+            <h3 className="text-lg sm:text-xl font-semibold">적합한 직업</h3>
           </div>
           <div className="flex flex-wrap gap-2">
             {data.careers.map((career) => (
-              <Badge key={career} className="text-sm">
+              <Badge key={career} className="text-xs sm:text-sm">
                 {career}
               </Badge>
             ))}
           </div>
         </Card>
 
-        <Card className="p-6">
-          <div className="flex items-center gap-2 mb-6">
-            <Users className="w-5 h-5 text-primary" />
-            <h3 className="text-xl font-semibold">유명인</h3>
+        <Card className="p-5 sm:p-6">
+          <div className="flex items-center gap-2 mb-4 sm:mb-6">
+            <Users className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
+            <h3 className="text-lg sm:text-xl font-semibold">유명인</h3>
           </div>
-          <div className="grid grid-cols-3 gap-6">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6">
             {data.celebrities.map((celeb) => (
               <div key={celeb.name} className="flex flex-col items-center gap-2">
-                <Avatar className="w-16 h-16">
-                  <AvatarFallback className="text-lg font-semibold bg-primary/10 text-primary">
+                <Avatar className="w-14 h-14 sm:w-16 sm:h-16">
+                  <AvatarFallback className="text-base sm:text-lg font-semibold bg-primary/10 text-primary">
                     {celeb.initials}
                   </AvatarFallback>
                 </Avatar>
-                <p className="text-sm text-center font-medium">{celeb.name}</p>
+                <p className="text-xs sm:text-sm text-center font-medium break-keep">{celeb.name}</p>
               </div>
             ))}
           </div>
