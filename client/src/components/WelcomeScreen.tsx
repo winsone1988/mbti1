@@ -19,7 +19,7 @@ export default function WelcomeScreen({ onStart }: WelcomeScreenProps) {
             나의 MBTI는?
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-lg mx-auto">
-            16가지 질문으로 알아보는 당신의 진짜 성격 유형
+            40가지 질문으로 알아보는 당신의 진짜 성격 유형
           </p>
         </div>
 
