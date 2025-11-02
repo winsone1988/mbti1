@@ -24,7 +24,7 @@ export default function QuestionCard({
   onBack,
   canGoBack
 }: QuestionCardProps) {
-  const progress = (questionNumber / totalQuestions) * 100;
+  const progress = ((questionNumber - 1) / totalQuestions) * 100;
 
   return (
     <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-br from-primary/5 via-background to-accent/5 p-4">
